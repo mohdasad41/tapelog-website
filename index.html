@@ -5,29 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tapelog — Your AI Voice Journal</title>
   <meta name="description" content="Record anything. Get instant AI summaries, transcripts, action items, live captions, and speaker insights. No hardware required." />
-  <meta property="og:title" content="Tapelog — Your AI Voice Journal" />
-  <meta property="og:description" content="Record meetings, calls and ideas. AI summaries, action items, speaker insights and a chat that remembers everything." />
-  <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400;500&family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet" />
-  <!-- Ionicons (vector icons) -->
   <script type="module" src="https://cdn.jsdelivr.net/npm/ionicons@7.4.0/dist/ionicons/ionicons.esm.js"></script>
   <script nomodule src="https://cdn.jsdelivr.net/npm/ionicons@7.4.0/dist/ionicons/ionicons.js"></script>
-
   <style>
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-
-    /* ── Design tokens — dark default ── */
     :root,[data-theme="dark"]{
       --bg:#0a0a0a;--bg2:#111111;--bg3:#181818;--card:#141414;
       --border:#222222;--border2:#2a2a2a;
       --green:#7EE8A2;--green-dim:rgba(126,232,162,0.10);
       --blue:#63AAFF;--amber:#FFC34D;--pink:#FF82AA;--purple:#B482FF;--red:#FF5F5F;
       --text1:#F0F0F0;--text2:#888888;--text3:#555555;
-      --nav-bg:rgba(10,10,10,0.88);
-      --shadow:0 32px 80px rgba(0,0,0,0.8);
-      --noise-opacity:0.025;
+      --nav-bg:rgba(10,10,10,0.88);--shadow:0 32px 80px rgba(0,0,0,0.8);--noise-opacity:0.025;
     }
     [data-theme="light"]{
       --bg:#F7F7F5;--bg2:#EFEFED;--bg3:#E8E8E6;--card:#FFFFFF;
@@ -35,17 +26,13 @@
       --green:#1A9E5C;--green-dim:rgba(26,158,92,0.10);
       --blue:#2563EB;--amber:#D97706;--pink:#DB2777;--purple:#7C3AED;--red:#DC2626;
       --text1:#111111;--text2:#555555;--text3:#999999;
-      --nav-bg:rgba(247,247,245,0.92);
-      --shadow:0 32px 80px rgba(0,0,0,0.12);
-      --noise-opacity:0.012;
+      --nav-bg:rgba(247,247,245,0.92);--shadow:0 32px 80px rgba(0,0,0,0.12);--noise-opacity:0.012;
     }
-
     html{scroll-behavior:smooth}
     body{background:var(--bg);color:var(--text1);font-family:'Bricolage Grotesque',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;transition:background 0.3s,color 0.3s}
     body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");opacity:var(--noise-opacity);pointer-events:none;z-index:999}
     .container{max-width:1120px;margin:0 auto;padding:0 24px}
 
-    /* ── Nav ── */
     nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:0.5px solid transparent;transition:background 0.3s,border-color 0.3s,backdrop-filter 0.3s}
     nav.scrolled{background:var(--nav-bg);border-color:var(--border);backdrop-filter:blur(14px)}
     .nav-logo{font-size:20px;font-weight:700;letter-spacing:-0.5px;color:var(--text1);text-decoration:none}
@@ -54,15 +41,12 @@
     .nav-links a{font-size:13px;color:var(--text2);text-decoration:none;transition:color 0.15s}
     .nav-links a:hover{color:var(--text1)}
     .nav-right{display:flex;align-items:center;gap:10px}
-
-    /* Theme toggle */
     .theme-toggle{width:36px;height:36px;border-radius:50%;border:0.5px solid var(--border);background:var(--card);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.2s,border-color 0.2s;color:var(--text2);font-size:17px}
     .theme-toggle:hover{border-color:var(--green);color:var(--green);background:var(--green-dim)}
     .nav-cta{font-size:13px;font-weight:600;padding:8px 18px;border-radius:99px;background:var(--green);color:#fff;text-decoration:none;transition:opacity 0.15s}
     [data-theme="light"] .nav-cta{color:#0a0a0a}
     .nav-cta:hover{opacity:0.88}
 
-    /* ── Hero ── */
     .hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 24px 80px;position:relative;overflow:hidden}
     .hero::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);width:700px;height:600px;background:radial-gradient(ellipse,rgba(126,232,162,0.07) 0%,transparent 70%);pointer-events:none}
     [data-theme="light"] .hero::after{background:radial-gradient(ellipse,rgba(26,158,92,0.06) 0%,transparent 70%)}
@@ -82,7 +66,6 @@
     .auth-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--text3);padding:5px 12px;border-radius:99px;border:0.5px solid var(--border)}
     .auth-badge ion-icon{font-size:13px}
 
-    /* ── Phone mockup ── */
     .hero-mockup{position:relative;animation:fadeUp 0.8s 0.45s ease both}
     .phone-frame{width:260px;background:#0e0e0e;border-radius:38px;border:1.5px solid #2a2a2a;overflow:hidden;box-shadow:0 0 0 0.5px #111,var(--shadow),0 0 60px rgba(126,232,162,0.06);margin:0 auto}
     [data-theme="light"] .phone-frame{background:#1a1a1a;border-color:#333}
@@ -100,7 +83,7 @@
     .phone-wave-bar{width:3px;border-radius:2px;background:#7EE8A2;animation:waveAnim 1.2s ease-in-out infinite}
     .phone-wave-bar:nth-child(1){height:6px;animation-delay:0s}.phone-wave-bar:nth-child(2){height:12px;animation-delay:0.1s}.phone-wave-bar:nth-child(3){height:8px;animation-delay:0.2s}.phone-wave-bar:nth-child(4){height:18px;animation-delay:0.05s}.phone-wave-bar:nth-child(5){height:10px;animation-delay:0.15s}.phone-wave-bar:nth-child(6){height:14px;animation-delay:0.25s}.phone-wave-bar:nth-child(7){height:6px;animation-delay:0.1s}.phone-wave-bar:nth-child(8){height:20px;animation-delay:0.2s}.phone-wave-bar:nth-child(9){height:8px;animation-delay:0.05s}.phone-wave-bar:nth-child(10){height:14px;animation-delay:0.15s}.phone-wave-bar:nth-child(11){height:10px;animation-delay:0s}.phone-wave-bar:nth-child(12){height:16px;animation-delay:0.1s}
     @keyframes waveAnim{0%,100%{transform:scaleY(1);opacity:0.8}50%{transform:scaleY(0.4);opacity:0.4}}
-    .phone-caption-bar{background:#1a1a1a;border-top:0.5px solid #2a2a2a;padding:8px 12px;margin-bottom:0}
+    .phone-caption-bar{background:#1a1a1a;border-top:0.5px solid #2a2a2a;padding:8px 12px}
     .phone-caption-header{display:flex;align-items:center;gap:5px;margin-bottom:5px}
     .phone-caption-dot{width:5px;height:5px;border-radius:50%;background:#7EE8A2}
     .phone-caption-label{font-size:9px;color:#7EE8A2;font-family:'DM Mono',monospace;letter-spacing:0.08em}
@@ -114,8 +97,7 @@
     .phone-tab-dot.active{border-color:#7EE8A2;background:rgba(126,232,162,0.15)}
     .phone-tab-dot.inactive{border-color:#333}
     .phone-tab-lbl{font-size:7px;font-family:'DM Mono',monospace}
-    .phone-tab-lbl.active{color:#7EE8A2}
-    .phone-tab-lbl.inactive{color:#444}
+    .phone-tab-lbl.active{color:#7EE8A2}.phone-tab-lbl.inactive{color:#444}
     .hero-float{position:absolute;background:var(--card);border:0.5px solid var(--border2);border-radius:12px;padding:10px 14px;font-size:12px;white-space:nowrap;box-shadow:0 8px 32px rgba(0,0,0,0.3)}
     .hero-float-1{top:60px;left:-70px;animation:floatA 4s ease-in-out infinite}
     .hero-float-2{bottom:140px;left:-85px;animation:floatB 5s ease-in-out infinite}
@@ -127,7 +109,6 @@
     .float-value{font-weight:600;color:var(--text1)}
     .float-green{color:var(--green)}.float-amber{color:var(--amber)}.float-blue{color:var(--blue)}.float-purple{color:var(--purple)}
 
-    /* ── Shared section ── */
     section{padding:120px 0}
     .section-label{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--green);margin-bottom:16px}
     .section-title{font-family:'Instrument Serif',Georgia,serif;font-size:clamp(36px,5vw,56px);font-weight:400;line-height:1.1;letter-spacing:-0.02em;color:var(--text1);margin-bottom:20px}
@@ -137,7 +118,6 @@
     .reveal{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease}
     .reveal.visible{opacity:1;transform:translateY(0)}
 
-    /* ── How it works ── */
     .how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:64px}
     .how-step{background:var(--card);border:0.5px solid var(--border);padding:32px 28px;position:relative;transition:background 0.2s}
     .how-step:first-child{border-radius:14px 0 0 14px}
@@ -151,7 +131,6 @@
     .how-connector{position:absolute;top:44px;right:-13px;width:26px;height:1px;background:var(--border2);z-index:1}
     .how-step:last-child .how-connector{display:none}
 
-    /* ── Features grid (unique features only — no repeats from new section) ── */
     .features-section{background:var(--bg2)}
     .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5px;margin-top:64px;border:1.5px solid var(--border);border-radius:14px;overflow:hidden}
     .feature-card{background:var(--card);padding:32px 28px;border-right:0.5px solid var(--border);border-bottom:0.5px solid var(--border);transition:background 0.2s}
@@ -164,7 +143,6 @@
     .feature-desc{font-size:13px;color:var(--text2);line-height:1.6}
     .feature-tag{display:inline-block;margin-top:12px;font-family:'DM Mono',monospace;font-size:10px;padding:3px 8px;border-radius:99px}
 
-    /* ── Unique features section ── */
     .new-features-section{padding:120px 0}
     .new-features-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:64px}
     .nfc{background:var(--card);border:0.5px solid var(--border);border-radius:14px;padding:32px 28px;position:relative;overflow:hidden;transition:border-color 0.2s,transform 0.2s}
@@ -186,22 +164,6 @@
     .nf-example-label{font-size:10px;color:var(--text3);margin-bottom:6px;letter-spacing:0.08em}
     .nf-hi{color:var(--text1)}
 
-    /* ── Compare ── */
-    .compare-table{margin-top:64px;border:0.5px solid var(--border);border-radius:14px;overflow:hidden}
-    .compare-head{display:grid;grid-template-columns:2fr 1fr 1fr;background:var(--bg3);padding:16px 24px;border-bottom:0.5px solid var(--border)}
-    .compare-head-label{font-size:12px;color:var(--text3);font-family:'DM Mono',monospace}
-    .compare-head-name{font-size:13px;font-weight:600;color:var(--text1);text-align:center}
-    .compare-head-name.ours{color:var(--green)}
-    .compare-row{display:grid;grid-template-columns:2fr 1fr 1fr;padding:14px 24px;border-bottom:0.5px solid var(--border);transition:background 0.15s}
-    .compare-row:last-child{border-bottom:none}
-    .compare-row:hover{background:rgba(128,128,128,0.04)}
-    .compare-feat{font-size:14px;color:var(--text2);display:flex;align-items:center;gap:8px}
-    .compare-feat ion-icon{font-size:16px;color:var(--text3)}
-    .compare-val{text-align:center;font-size:14px;display:flex;align-items:center;justify-content:center}
-    .check{color:var(--green);font-size:16px}.cross{color:var(--text3);font-size:14px}.partial{color:var(--amber);font-size:12px;font-family:'DM Mono',monospace}
-    .compare-row.hl{background:rgba(126,232,162,0.04)}
-
-    /* ── Testimonials ── */
     .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:64px}
     .testi-card{background:var(--card);border:0.5px solid var(--border);border-radius:14px;padding:28px 24px;transition:border-color 0.2s}
     .testi-card:hover{border-color:var(--border2)}
@@ -212,7 +174,6 @@
     .testi-name{font-size:13px;font-weight:600;color:var(--text1)}
     .testi-role{font-size:11px;color:var(--text3)}
 
-    /* ── Pricing ── */
     .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:64px;align-items:start}
     .pricing-card{background:var(--card);border:0.5px solid var(--border);border-radius:14px;padding:32px 28px;transition:transform 0.2s}
     .pricing-card.featured{border-color:var(--green);background:var(--green-dim);transform:translateY(-8px);box-shadow:0 0 40px rgba(126,232,162,0.08)}
@@ -233,8 +194,8 @@
     .pricing-btn.primary{background:var(--green);color:#0a0a0a}
     .pricing-btn.outline{border:0.5px solid var(--border2);color:var(--text1)}
     .pricing-btn:hover{opacity:0.85}
+    .pricing-note{font-size:12px;color:var(--text3);margin-top:12px;text-align:center}
 
-    /* ── API banner ── */
     .api-banner{background:var(--card);border:0.5px solid var(--border);border-radius:14px;padding:56px 48px;display:flex;align-items:center;gap:48px;overflow:hidden;position:relative}
     .api-banner::before{content:'';position:absolute;top:-40px;right:-40px;width:200px;height:200px;background:radial-gradient(ellipse,rgba(99,170,255,0.08) 0%,transparent 70%);pointer-events:none}
     .api-banner-icon{font-size:48px;color:var(--blue);flex-shrink:0}
@@ -245,18 +206,6 @@
     .api-banner-desc{font-size:14px;color:var(--text2);line-height:1.65;max-width:500px}
     .api-banner-badge{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-family:'DM Mono',monospace;font-size:11px;color:var(--blue);background:rgba(99,170,255,0.1);border:0.5px solid rgba(99,170,255,0.3);padding:6px 14px;border-radius:99px}
 
-    /* ── FAQ ── */
-    .faq-section{background:var(--bg2)}
-    .faq-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:64px;border:0.5px solid var(--border);border-radius:14px;overflow:hidden}
-    .faq-item{padding:28px 32px;border-bottom:0.5px solid var(--border);border-right:0.5px solid var(--border);cursor:pointer;transition:background 0.2s}
-    .faq-item:nth-child(even){border-right:none}
-    .faq-item:nth-last-child(-n+2){border-bottom:none}
-    .faq-item:hover{background:rgba(128,128,128,0.04)}
-    .faq-q{font-size:15px;font-weight:600;color:var(--text1);margin-bottom:10px;display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
-    .faq-q-arrow{color:var(--green);font-size:18px;flex-shrink:0;margin-top:-1px}
-    .faq-a{font-size:13px;color:var(--text2);line-height:1.7}
-
-    /* ── CTA ── */
     .cta-section{text-align:center;padding:140px 24px;background:var(--bg);position:relative;overflow:hidden}
     .cta-section::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:800px;height:400px;background:radial-gradient(ellipse,rgba(126,232,162,0.06) 0%,transparent 70%);pointer-events:none}
     [data-theme="light"] .cta-section::before{background:radial-gradient(ellipse,rgba(26,158,92,0.05) 0%,transparent 70%)}
@@ -266,7 +215,6 @@
     .cta-actions{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;position:relative}
     .cta-note{margin-top:20px;font-size:13px;color:var(--text3);position:relative}
 
-    /* ── Footer ── */
     footer{border-top:0.5px solid var(--border);padding:56px 0 40px}
     .footer-inner{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:56px}
     .footer-brand-name{font-size:18px;font-weight:700;color:var(--text1);letter-spacing:-0.3px;margin-bottom:12px}
@@ -284,7 +232,6 @@
     .footer-bottom a{color:var(--text3);text-decoration:none}
     .footer-bottom a:hover{color:var(--text2)}
 
-    /* ── Mobile ── */
     @media(max-width:900px){
       .nav-links{display:none}
       .how-grid{grid-template-columns:1fr 1fr}
@@ -295,10 +242,6 @@
       .testi-grid{grid-template-columns:1fr}
       .pricing-grid{grid-template-columns:1fr}
       .pricing-card.featured{transform:none}
-      .faq-grid{grid-template-columns:1fr}
-      .faq-item:nth-child(even){border-right:0.5px solid var(--border)}
-      .faq-item:nth-last-child(-n+2){border-bottom:0.5px solid var(--border)}
-      .faq-item:last-child{border-bottom:none}
       .footer-inner{grid-template-columns:1fr 1fr}
       .hero-float{display:none}
       .api-banner{flex-direction:column;gap:24px;padding:36px 28px}
@@ -315,24 +258,22 @@
 </head>
 <body>
 
-<!-- NAV -->
 <nav id="nav">
   <a href="#" class="nav-logo">tape<span>log</span></a>
   <ul class="nav-links">
     <li><a href="#features">Features</a></li>
     <li><a href="#unique">What's unique</a></li>
     <li><a href="#pricing">Pricing</a></li>
-    <li><a href="#faq">FAQ</a></li>
+    <li><a href="faq.html">FAQ</a></li>
   </ul>
   <div class="nav-right">
-    <button class="theme-toggle" id="themeBtn" aria-label="Toggle light/dark mode" title="Toggle light mode">
+    <button class="theme-toggle" id="themeBtn" aria-label="Toggle light/dark mode">
       <ion-icon name="sunny-outline" id="themeIcon"></ion-icon>
     </button>
     <a href="#pricing" class="nav-cta">Get started free</a>
   </div>
 </nav>
 
-<!-- HERO -->
 <section class="hero">
   <div class="hero-eyebrow">
     <span class="hero-eyebrow-dot"></span>
@@ -350,25 +291,11 @@
     <div class="auth-badge"><ion-icon name="mail-outline"></ion-icon> Email &amp; password</div>
     <div class="auth-badge"><ion-icon name="cloud-outline" style="color:var(--green)"></ion-icon> Cloud sync included</div>
   </div>
-
   <div class="hero-mockup">
-    <div class="hero-float hero-float-1">
-      <div class="float-label">Commitments</div>
-      <div class="float-value"><span class="float-amber">3 tracked</span></div>
-    </div>
-    <div class="hero-float hero-float-2">
-      <div class="float-label">Action items</div>
-      <div class="float-value"><span class="float-green">4 extracted</span></div>
-    </div>
-    <div class="hero-float hero-float-3">
-      <div class="float-label">Speakers</div>
-      <div class="float-value"><span class="float-blue">2 detected</span></div>
-    </div>
-    <div class="hero-float hero-float-4">
-      <div class="float-label">Pre-meeting brief</div>
-      <div class="float-value"><span class="float-purple">Ready ✦</span></div>
-    </div>
-
+    <div class="hero-float hero-float-1"><div class="float-label">Commitments</div><div class="float-value"><span class="float-amber">3 tracked</span></div></div>
+    <div class="hero-float hero-float-2"><div class="float-label">Action items</div><div class="float-value"><span class="float-green">4 extracted</span></div></div>
+    <div class="hero-float hero-float-3"><div class="float-label">Speakers</div><div class="float-value"><span class="float-blue">2 detected</span></div></div>
+    <div class="hero-float hero-float-4"><div class="float-label">Pre-meeting brief</div><div class="float-value"><span class="float-purple">Ready ✦</span></div></div>
     <div class="phone-frame">
       <div class="phone-statusbar"><span>9:41</span><span>●●●</span></div>
       <div class="phone-screen">
@@ -376,27 +303,12 @@
         <div class="phone-timer">0:00</div>
         <div class="phone-btn-wrap"><div class="phone-rec-btn"><div class="phone-rec-inner"></div></div></div>
         <div class="phone-label">recording…</div>
-        <div class="phone-wave">
-          <div class="phone-wave-bar"></div><div class="phone-wave-bar"></div><div class="phone-wave-bar"></div><div class="phone-wave-bar"></div><div class="phone-wave-bar"></div><div class="phone-wave-bar"></div><div class="phone-wave-bar"></div><div class="phone-wave-bar"></div><div class="phone-wave-bar"></div><div class="phone-wave-bar"></div><div class="phone-wave-bar"></div><div class="phone-wave-bar"></div>
-        </div>
-        <!-- Live captions preview in phone -->
+        <div class="phone-wave"><div class="phone-wave-bar"></div><div class="phone-wave-bar"></div><div class="phone-wave-bar"></div><div class="phone-wave-bar"></div><div class="phone-wave-bar"></div><div class="phone-wave-bar"></div><div class="phone-wave-bar"></div><div class="phone-wave-bar"></div><div class="phone-wave-bar"></div><div class="phone-wave-bar"></div><div class="phone-wave-bar"></div><div class="phone-wave-bar"></div></div>
         <div class="phone-caption-bar">
-          <div class="phone-caption-header">
-            <div class="phone-caption-dot"></div>
-            <span class="phone-caption-label">LIVE CAPTIONS</span>
-          </div>
-          <div class="phone-caption-line">
-            <div class="phone-caption-spk" style="background:#7EE8A2"></div>
-            <span class="phone-caption-txt">...aligned on Q2 launch date</span>
-          </div>
-          <div class="phone-caption-line">
-            <div class="phone-caption-spk" style="background:#63AAFF"></div>
-            <span class="phone-caption-txt">the API delay needs to go to CTO</span>
-          </div>
-          <div class="phone-caption-line">
-            <div class="phone-caption-spk" style="background:#7EE8A2"></div>
-            <span class="phone-caption-txt phone-caption-partial">I'll follow up before Thurs…</span>
-          </div>
+          <div class="phone-caption-header"><div class="phone-caption-dot"></div><span class="phone-caption-label">LIVE CAPTIONS</span></div>
+          <div class="phone-caption-line"><div class="phone-caption-spk" style="background:#7EE8A2"></div><span class="phone-caption-txt">...aligned on Q2 launch date</span></div>
+          <div class="phone-caption-line"><div class="phone-caption-spk" style="background:#63AAFF"></div><span class="phone-caption-txt">the API delay needs to go to CTO</span></div>
+          <div class="phone-caption-line"><div class="phone-caption-spk" style="background:#7EE8A2"></div><span class="phone-caption-txt phone-caption-partial">I'll follow up before Thurs…</span></div>
         </div>
       </div>
       <div class="phone-tab-bar">
@@ -409,7 +321,6 @@
   </div>
 </section>
 
-<!-- HOW IT WORKS -->
 <section id="how" style="border-top:0.5px solid var(--border)">
   <div class="container">
     <div class="reveal">
@@ -417,38 +328,14 @@
       <h2 class="section-title">From voice to insight<br>in <em>seconds</em></h2>
     </div>
     <div class="how-grid reveal">
-      <div class="how-step">
-        <div class="how-connector"></div>
-        <div class="how-num">01</div>
-        <div class="how-icon"><ion-icon name="mic-outline"></ion-icon></div>
-        <div class="how-title">Record or upload</div>
-        <div class="how-desc">Live recording from your phone mic or upload any audio — mp3, m4a, wav, mp4. Your audio stays in your private account.</div>
-      </div>
-      <div class="how-step">
-        <div class="how-connector"></div>
-        <div class="how-num">02</div>
-        <div class="how-icon"><ion-icon name="document-text-outline"></ion-icon></div>
-        <div class="how-title">Transcribe</div>
-        <div class="how-desc">Industry-leading speech recognition runs server-side. Timestamped, word-for-word — no audio ever leaves your account.</div>
-      </div>
-      <div class="how-step">
-        <div class="how-connector"></div>
-        <div class="how-num">03</div>
-        <div class="how-icon"><ion-icon name="sparkles-outline"></ion-icon></div>
-        <div class="how-title">AI analysis</div>
-        <div class="how-desc">Summaries, action items, decisions, speaker insights, key moments, and commitments — all extracted in one server-side pass.</div>
-      </div>
-      <div class="how-step">
-        <div class="how-num">04</div>
-        <div class="how-icon"><ion-icon name="chatbubble-ellipses-outline"></ion-icon></div>
-        <div class="how-title">Ask anything</div>
-        <div class="how-desc">"What did we decide about the launch?" Conversational AI grounded in your actual recordings. History persists across sessions.</div>
-      </div>
+      <div class="how-step"><div class="how-connector"></div><div class="how-num">01</div><div class="how-icon"><ion-icon name="mic-outline"></ion-icon></div><div class="how-title">Record or upload</div><div class="how-desc">Live recording from your phone mic or upload any audio — mp3, m4a, wav, mp4. Your audio stays in your private account.</div></div>
+      <div class="how-step"><div class="how-connector"></div><div class="how-num">02</div><div class="how-icon"><ion-icon name="document-text-outline"></ion-icon></div><div class="how-title">Transcribe</div><div class="how-desc">Industry-leading speech recognition runs server-side. Timestamped, word-for-word — no audio ever leaves your account.</div></div>
+      <div class="how-step"><div class="how-connector"></div><div class="how-num">03</div><div class="how-icon"><ion-icon name="sparkles-outline"></ion-icon></div><div class="how-title">AI analysis</div><div class="how-desc">Summaries, action items, decisions, speaker insights, key moments, and commitments — all extracted in one server-side pass.</div></div>
+      <div class="how-step"><div class="how-num">04</div><div class="how-icon"><ion-icon name="chatbubble-ellipses-outline"></ion-icon></div><div class="how-title">Ask anything</div><div class="how-desc">"What did we decide about the launch?" Conversational AI grounded in your actual recordings. History persists across sessions.</div></div>
     </div>
   </div>
 </section>
 
-<!-- CORE FEATURES (no repeats — unique to this section) -->
 <section id="features" class="features-section">
   <div class="container">
     <div class="reveal">
@@ -466,7 +353,7 @@
       <div class="feature-card">
         <div class="feature-icon" style="background:rgba(99,170,255,0.1);border-color:rgba(99,170,255,0.2)"><ion-icon name="document-text-outline" style="color:var(--blue)"></ion-icon></div>
         <div class="feature-title">Full transcription</div>
-        <div class="feature-desc">Word-for-word transcripts with timestamps. Runs server-side — no audio leaves your account during processing.</div>
+        <div class="feature-desc">Word-for-word transcripts with timestamps, divided by speaker. Runs server-side — no audio leaves your account during processing.</div>
         <span class="feature-tag" style="background:rgba(99,170,255,0.1);color:var(--blue)">Server-side</span>
       </div>
       <div class="feature-card">
@@ -478,7 +365,7 @@
       <div class="feature-card">
         <div class="feature-icon" style="background:rgba(255,130,170,0.1);border-color:rgba(255,130,170,0.2)"><ion-icon name="people-outline" style="color:var(--pink)"></ion-icon></div>
         <div class="feature-title">Speaker insights</div>
-        <div class="feature-desc">Detects who spoke, for how long, and their key phrases. Tap any speaker label to rename them to a real name.</div>
+        <div class="feature-desc">Detects who spoke, for how long, and their key phrases. Tap any speaker label to rename them. Tapelog learns voice prints over time to auto-label speakers in future recordings.</div>
         <span class="feature-tag" style="background:rgba(255,130,170,0.1);color:var(--pink)">AI-detected</span>
       </div>
       <div class="feature-card">
@@ -502,8 +389,8 @@
       <div class="feature-card">
         <div class="feature-icon" style="background:rgba(255,195,77,0.1);border-color:rgba(255,195,77,0.2)"><ion-icon name="share-outline" style="color:var(--amber)"></ion-icon></div>
         <div class="feature-title">Export anywhere</div>
-        <div class="feature-desc">Export to Markdown, Notion-optimised, Obsidian (with YAML frontmatter), or plain text. Your data, your tools.</div>
-        <span class="feature-tag" style="background:rgba(255,195,77,0.1);color:var(--amber)">4 formats</span>
+        <div class="feature-desc">Export to PDF, Markdown, JSON, HTML, CSV, Notion-optimised, Obsidian (YAML frontmatter), or plain text. Your data, your tools.</div>
+        <span class="feature-tag" style="background:rgba(255,195,77,0.1);color:var(--amber)">8 formats</span>
       </div>
       <div class="feature-card">
         <div class="feature-icon" style="background:rgba(62,207,142,0.1);border-color:rgba(62,207,142,0.2)"><ion-icon name="lock-closed-outline" style="color:#3ECF8E"></ion-icon></div>
@@ -515,26 +402,38 @@
   </div>
 </section>
 
-<!-- UNIQUE FEATURES (no overlap with above) -->
 <section id="unique" class="new-features-section">
   <div class="container">
     <div class="reveal">
       <div class="section-label">Unique features</div>
       <h2 class="section-title">Features nobody<br>else <em>has yet</em></h2>
-      <p class="section-sub">Eight capabilities that go beyond recording — turning your conversations into an active memory, accountability, and intelligence system.</p>
+      <p class="section-sub">Eight capabilities that go beyond recording — turning your conversations into active memory, accountability, and intelligence.</p>
     </div>
     <div class="new-features-grid reveal">
 
       <div class="nfc c">
         <span class="nf-badge">Accessibility</span>
         <div class="nf-icon"><ion-icon name="closed-captioning-outline" style="color:var(--blue)"></ion-icon></div>
-        <div class="nf-title">Live captions</div>
-        <div class="nf-desc">Real-time captions displayed on screen as you record — for deaf and hard-of-hearing users, or anyone who needs to follow along silently. Supports multiple speakers with colour-coded speaker detection. Toggle on or off in Settings.</div>
+        <div class="nf-title">Live captions &amp; real-time translation</div>
+        <div class="nf-desc">Real-time captions displayed on screen as you record — for deaf and hard-of-hearing users, or anyone who needs to follow along silently. Colour-coded by speaker. Real-time translation lets you follow conversations in another language as they happen. Toggle both on or off in Settings.</div>
         <div class="nf-example">
-          <div class="nf-example-label">LIVE — 2 SPEAKERS</div>
-          <span style="color:#7EE8A2">● Speaker 1</span> <span class="nf-hi">aligned on Q2 launch</span><br>
-          <span style="color:#63AAFF">● Speaker 2</span> <span class="nf-hi">API delay needs CTO escalation</span><br>
-          <span style="color:#7EE8A2">● Speaker 1</span> <span style="opacity:0.5">I'll follow up before…</span>
+          <div class="nf-example-label">LIVE — 2 SPEAKERS · EN → ES</div>
+          <span style="color:#7EE8A2">● Speaker 1</span> <span class="nf-hi">alineados en la fecha de lanzamiento</span><br>
+          <span style="color:#63AAFF">● Speaker 2</span> <span class="nf-hi">el retraso de la API necesita al CTO</span><br>
+          <span style="color:#7EE8A2">● Speaker 1</span> <span style="opacity:0.5">haré seguimiento antes del…</span>
+        </div>
+      </div>
+
+      <div class="nfc p">
+        <span class="nf-badge">New</span>
+        <div class="nf-icon"><ion-icon name="book-outline" style="color:var(--purple)"></ion-icon></div>
+        <div class="nf-title">Voice journal mode</div>
+        <div class="nf-desc">A dedicated recording type for personal reflection. The AI doesn't extract action items or decisions — instead it reflects: summarises your mood, surfaces patterns in your thinking, asks follow-up questions, and tracks your emotional arc over time with a mood timeline.</div>
+        <div class="nf-example">
+          <div class="nf-example-label">JOURNAL REFLECTION</div>
+          <span class="nf-hi">Mood:</span> Thoughtful and hopeful · <span style="color:var(--green)">7/10</span><br>
+          <span class="nf-hi">Pattern:</span> You often return to the theme of clarity<br>
+          <span class="nf-hi">Question:</span> What would "enough" look like to you?
         </div>
       </div>
 
@@ -554,7 +453,7 @@
         <span class="nf-badge">New</span>
         <div class="nf-icon"><ion-icon name="people-circle-outline" style="color:var(--blue)"></ion-icon></div>
         <div class="nf-title">People profiles</div>
-        <div class="nf-desc">Add contacts you speak with. Every recording links to their profile — open action items, past commitments, meeting history, and personal notes. A lightweight CRM built from your voice data.</div>
+        <div class="nf-desc">Add contacts you speak with. Every recording links to their profile — open action items, past commitments, meeting history, and personal notes. A lightweight CRM built entirely from your voice data.</div>
         <div class="nf-example">
           <div class="nf-example-label">PERSON PROFILE</div>
           <span class="nf-hi">Sarah Chen</span> · Product Manager · Acme Inc.<br>
@@ -566,7 +465,7 @@
         <span class="nf-badge">New</span>
         <div class="nf-icon"><ion-icon name="telescope-outline" style="color:var(--amber)"></ion-icon></div>
         <div class="nf-title">Pre-meeting brief</div>
-        <div class="nf-desc">Type a meeting topic, select attendees. AI searches past recordings and generates a brief: context, open items, key questions, what to watch out for. Walk in prepared.</div>
+        <div class="nf-desc">Type a meeting topic, select attendees. AI searches past recordings and generates a brief: context, open items, key questions, what to watch out for. Walk in prepared every time.</div>
         <div class="nf-example">
           <div class="nf-example-label">BRIEF FOR "Q2 ROADMAP REVIEW"</div>
           <span class="nf-hi">Context:</span> Discussed 3× in April. API delay unresolved.<br>
@@ -575,28 +474,15 @@
         </div>
       </div>
 
-      <div class="nfc p">
-        <span class="nf-badge">New</span>
-        <div class="nf-icon"><ion-icon name="list-outline" style="color:var(--purple)"></ion-icon></div>
-        <div class="nf-title">Action item inbox</div>
-        <div class="nf-desc">A unified inbox of every action item from every recording. Overdue, open, and done filters. Grouped by source recording. Friday weekly review nudge. One tap to mark done.</div>
-        <div class="nf-example">
-          <div class="nf-example-label">YOUR INBOX</div>
-          <span style="color:var(--red)">⚠ 2 overdue</span> · <span style="color:var(--amber)">7 open</span> · <span style="color:var(--green)">14 done</span><br>
-          <span class="nf-hi">→</span> Escalate API delay to CTO<br>
-          <span class="nf-hi">→</span> Update launch timeline
-        </div>
-      </div>
-
       <div class="nfc r">
         <span class="nf-badge">New</span>
         <div class="nf-icon"><ion-icon name="pulse-outline" style="color:var(--red)"></ion-icon></div>
-        <div class="nf-title">Conversation health score</div>
-        <div class="nf-desc">Every recording gets an A–F grade across 5 dimensions: speaker balance, clarity of decisions, actionability, focus, and tone. Weekly trend shows if your meetings are improving — no extra API call, runs instantly.</div>
+        <div class="nf-title">Health score &amp; mood timeline</div>
+        <div class="nf-desc">Every meeting gets an A–F health grade across 5 dimensions: speaker balance, clarity, actionability, focus, and tone. Voice journal entries are scored for mood (1–10) and plotted on a timeline — watch your emotional patterns across weeks.</div>
         <div class="nf-example">
-          <div class="nf-example-label">HEALTH BREAKDOWN</div>
-          <span class="nf-hi">Grade A</span> · Score 87/100<br>
-          Balance <span style="color:var(--green)">92</span> · Clarity <span style="color:var(--green)">85</span> · Actions <span style="color:var(--amber)">74</span><br>
+          <div class="nf-example-label">MEETING HEALTH · MOOD TREND</div>
+          <span class="nf-hi">Grade A</span> · 87/100 · Balance <span style="color:var(--green)">92</span> · Actions <span style="color:var(--amber)">74</span><br>
+          <span class="nf-hi">Mood:</span> ↑ Improving · avg 7.2 this month<br>
           💡 "Who owns what, by when?"
         </div>
       </div>
@@ -616,14 +502,14 @@
 
       <div class="nfc g">
         <span class="nf-badge">New</span>
-        <div class="nf-icon"><ion-icon name="git-network-outline" style="color:var(--green)"></ion-icon></div>
-        <div class="nf-title">Related recordings</div>
-        <div class="nf-desc">At the bottom of every log, Tapelog surfaces the 3 most related past recordings based on topic, people, and content similarity. Like "Recommended" but for your own memory — makes your library feel connected.</div>
+        <div class="nf-icon"><ion-icon name="finger-print-outline" style="color:var(--green)"></ion-icon></div>
+        <div class="nf-title">Speaker identification that learns</div>
+        <div class="nf-desc">The first time you rename a speaker, Tapelog remembers their voice. In every future recording, people you've spoken with before are automatically labelled — no manual renaming needed. Gets smarter with every conversation.</div>
         <div class="nf-example">
-          <div class="nf-example-label">RELATED TO THIS LOG</div>
-          <span class="nf-hi">→</span> Product standup · Similar: api, launch<br>
-          <span class="nf-hi">→</span> Q1 retrospective · Similar: timeline, cto<br>
-          <span class="nf-hi">→</span> Design review · Similar: sign-off, delay
+          <div class="nf-example-label">AUTO-IDENTIFIED</div>
+          <span style="color:var(--green)">● Sarah Chen</span> <span class="nf-hi">recognised · 14 past recordings</span><br>
+          <span style="color:var(--blue)">● Marcus Webb</span> <span class="nf-hi">recognised · 6 past recordings</span><br>
+          <span style="color:var(--amber)">● New speaker</span> <span style="opacity:0.6">tap to name</span>
         </div>
       </div>
 
@@ -631,7 +517,6 @@
   </div>
 </section>
 
-<!-- TESTIMONIALS -->
 <section style="background:var(--bg2)">
   <div class="container">
     <div class="reveal" style="text-align:center">
@@ -641,7 +526,7 @@
     <div class="testi-grid reveal">
       <div class="testi-card">
         <div class="testi-stars">★★★★★</div>
-        <p class="testi-text">"The live captions changed everything for me. As someone with hearing loss, I can finally follow every conversation in real time — colour-coded by speaker. And the commitments tracker means nothing I promise in meetings ever gets forgotten."</p>
+        <p class="testi-text">"The live captions with real-time translation changed everything. I work with a global team and I can now follow Spanish conversations in real time. The commitments tracker means nothing I promise ever gets forgotten."</p>
         <div class="testi-author">
           <div class="testi-avatar" style="background:#7EE8A2">S</div>
           <div><div class="testi-name">Sarah Chen</div><div class="testi-role">Product Manager, Series B startup</div></div>
@@ -649,7 +534,7 @@
       </div>
       <div class="testi-card">
         <div class="testi-stars">★★★★★</div>
-        <p class="testi-text">"The pre-meeting brief is magic. I walk in knowing exactly what's unresolved from the last 3 conversations. The People profiles act like a CRM built from my actual conversations — no manual data entry, ever."</p>
+        <p class="testi-text">"The pre-meeting brief is magic. Speaker identification learned my whole team after a week — I never rename anyone now. The People profiles act like a CRM built from my actual conversations, zero data entry."</p>
         <div class="testi-author">
           <div class="testi-avatar" style="background:#63AAFF">M</div>
           <div><div class="testi-name">Marcus Webb</div><div class="testi-role">Founder &amp; CEO</div></div>
@@ -657,7 +542,7 @@
       </div>
       <div class="testi-card">
         <div class="testi-stars">★★★★★</div>
-        <p class="testi-text">"The health score on every meeting is eye-opening — I didn't realise how much one person was dominating our standups. Pattern memory flagged a blocker we'd been circling for weeks without anyone noticing the repetition."</p>
+        <p class="testi-text">"The voice journal mode is something I didn't know I needed. I record a 5-minute entry each morning and the mood timeline has helped me see patterns in my thinking I wasn't aware of. Pattern memory flagged a blocker we'd been circling for weeks."</p>
         <div class="testi-author">
           <div class="testi-avatar" style="background:#FFC34D">A</div>
           <div><div class="testi-name">Aiko Tanaka</div><div class="testi-role">Engineering Lead</div></div>
@@ -667,13 +552,12 @@
   </div>
 </section>
 
-<!-- PRICING -->
 <section id="pricing">
   <div class="container">
     <div class="reveal" style="text-align:center">
       <div class="section-label" style="text-align:center">Pricing</div>
       <h2 class="section-title" style="text-align:center">Simple pricing.<br><em>No surprises.</em></h2>
-      <p class="section-sub" style="margin:0 auto;text-align:center">Start free. Upgrade when you need more.</p>
+      <p class="section-sub" style="margin:0 auto;text-align:center">7-day free trial on all paid plans. Cancel any time.</p>
     </div>
     <div class="pricing-grid reveal">
       <div class="pricing-card">
@@ -683,38 +567,41 @@
         <div class="pricing-divider"></div>
         <ul class="pricing-features">
           <li>Google &amp; Apple sign-in</li>
-          <li>Unlimited recordings</li>
+          <li>Up to 5 recordings/month</li>
           <li>Full AI summaries &amp; transcripts</li>
           <li>Action items &amp; decisions</li>
           <li>Speaker insights</li>
           <li>Live captions (accessibility)</li>
-          <li>Commitments tracker</li>
-          <li>People profiles</li>
-          <li>Pre-meeting brief</li>
-          <li>Ask your recordings chat</li>
-          <li>Health scores &amp; pattern memory</li>
-          <li>Export to Notion &amp; Obsidian</li>
-          <li class="dim">Cloud audio storage (7-day)</li>
-          <li class="dim">Priority processing</li>
+          <li>Voice journal mode</li>
+          <li>Export to all 8 formats</li>
+          <li class="dim">Unlimited recordings</li>
+          <li class="dim">Cloud audio storage</li>
+          <li class="dim">Speaker identification</li>
         </ul>
-        <a href="#" class="pricing-btn outline">Download free</a>
+        <a href="#" class="pricing-btn outline">Get started free</a>
       </div>
       <div class="pricing-card featured">
         <div class="pricing-badge">MOST POPULAR</div>
         <div class="pricing-name">Pro</div>
-        <div class="pricing-price"><sup>$</sup>12<span class="period"> / month</span></div>
-        <div class="pricing-sub">Unlimited cloud, priority AI</div>
+        <div class="pricing-price"><sup>$</sup>15<span class="period"> / month</span></div>
+        <div class="pricing-sub">or $12/mo billed yearly ($144/yr)</div>
         <div class="pricing-divider"></div>
         <ul class="pricing-features">
           <li>Everything in Free</li>
+          <li>Unlimited recordings</li>
           <li>Unlimited cloud audio storage</li>
-          <li>Priority AI processing</li>
-          <li>Persistent Ask AI chat history</li>
+          <li>Speaker identification that learns</li>
+          <li>Real-time translation</li>
+          <li>Commitments tracker</li>
+          <li>People profiles &amp; CRM</li>
+          <li>Pre-meeting brief</li>
+          <li>Health scores &amp; mood timeline</li>
+          <li>Pattern memory</li>
           <li>Meeting bot (Zoom &amp; Meet) <span style="font-size:10px;color:var(--green);font-family:'DM Mono',monospace">(soon)</span></li>
-          <li>Team workspace (up to 5)</li>
           <li>Priority support</li>
         </ul>
-        <a href="#" class="pricing-btn primary">Start free trial</a>
+        <a href="#" class="pricing-btn primary">Start 7-day free trial</a>
+        <p class="pricing-note">7 days free · no credit card required</p>
       </div>
       <div class="pricing-card">
         <div class="pricing-name">Team</div>
@@ -732,13 +619,12 @@
           <li>Dedicated Slack support</li>
         </ul>
         <a href="#" class="pricing-btn outline">Contact sales</a>
+        <p class="pricing-note">7-day trial included for all seats</p>
       </div>
     </div>
-    <p style="text-align:center;margin-top:32px;font-size:13px;color:var(--text3)">Google &amp; Apple sign-in on all plans. API keys handled server-side — nothing to configure.</p>
   </div>
 </section>
 
-<!-- API / DEVELOPERS -->
 <section style="background:var(--bg2);padding:80px 0">
   <div class="container">
     <div class="api-banner reveal">
@@ -746,61 +632,16 @@
       <div class="api-banner-body">
         <div class="api-banner-label">For developers</div>
         <div class="api-banner-title">The Tapelog API is coming soon</div>
-        <div class="api-banner-desc">Integrate Tapelog's recording, transcription, and AI analysis capabilities directly into your own products. Access every feature — summaries, action items, speaker data, commitments, health scores — via a clean REST API.</div>
+        <div class="api-banner-desc">Integrate Tapelog's recording, transcription, and AI analysis capabilities directly into your own products. Access every feature — summaries, action items, speaker data, health scores, pattern memory — via a clean REST API.</div>
         <div class="api-banner-badge">
           <ion-icon name="notifications-outline"></ion-icon>
-          Join the waitlist · Early access Q3 2025
+          Join the waitlist · Launching Q4 2026
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- FAQ -->
-<section id="faq" class="faq-section">
-  <div class="container">
-    <div class="reveal">
-      <div class="section-label">FAQ</div>
-      <h2 class="section-title">Common questions</h2>
-    </div>
-    <div class="faq-grid reveal">
-      <div class="faq-item">
-        <div class="faq-q">How do I sign up? <span class="faq-q-arrow">+</span></div>
-        <div class="faq-a">Download the app and sign in with Google, Apple, or email. Cloud sync is enabled automatically — no additional setup or API keys to configure.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">Is my data private? <span class="faq-q-arrow">+</span></div>
-        <div class="faq-a">Yes. Audio is stored in a private cloud bucket scoped to your user ID with row-level security. API keys are stored server-side as secrets — they never appear in the app or on your device.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">How do live captions work? <span class="faq-q-arrow">+</span></div>
-        <div class="faq-a">Live captions use the device's built-in speech recognition (iOS SFSpeechRecognizer / Android SpeechRecognizer) — no extra API call. Text appears in real time as you speak. Multiple speakers are colour-coded using turn detection. Toggle on in Settings → Accessibility.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">What is the commitments tracker? <span class="faq-q-arrow">+</span></div>
-        <div class="faq-a">The AI automatically detects explicit promises in your recordings — "I'll send that by Friday", "let me get back to you." These are tracked with detected due dates, sorted by open/overdue/done, and you can snooze or mark them complete.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">How does the pre-meeting brief work? <span class="faq-q-arrow">+</span></div>
-        <div class="faq-a">Type a meeting topic and optionally select attendees from your People profiles. Tapelog searches past recordings for relevant context, open actions, and commitments, then writes a brief covering context, open items, key questions, and what to watch out for.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">When is the API available? <span class="faq-q-arrow">+</span></div>
-        <div class="faq-a">The Tapelog developer API is currently in private development and expected in Q3 2025. It will expose all core features — transcription, AI analysis, speaker data, health scores — via REST. Join the waitlist to get early access.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">How does conversation health scoring work? <span class="faq-q-arrow">+</span></div>
-        <div class="faq-a">Health scores run entirely on-device with no extra API call. Tapelog analyses 5 dimensions: speaker balance, clarity (decisions made), actionability (action items), focus (output relative to duration), and energy (tone). You get an A–F grade, specific flags, and one improvement tip.</div>
-      </div>
-      <div class="faq-item">
-        <div class="faq-q">When is the meeting bot (Zoom / Meet) coming? <span class="faq-q-arrow">+</span></div>
-        <div class="faq-a">We're actively building it. The bot joins your online meetings, records audio server-side, and runs it through the same AI pipeline. Expected in the Pro plan soon. Sign up to get notified first.</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
 <section class="cta-section">
   <div class="container">
     <h2 class="cta-title reveal">Stop forgetting.<br>Start <em>capturing.</em></h2>
@@ -809,11 +650,10 @@
       <a href="#" class="btn-primary"><ion-icon name="logo-apple"></ion-icon> Download for iOS</a>
       <a href="#" class="btn-secondary"><ion-icon name="logo-android"></ion-icon> Download for Android</a>
     </div>
-    <p class="cta-note reveal">Free to start · Google &amp; Apple sign-in · iOS &amp; Android</p>
+    <p class="cta-note reveal">Free to start · 7-day trial on Pro · iOS &amp; Android</p>
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer>
   <div class="container">
     <div class="footer-inner">
@@ -832,7 +672,7 @@
           <li><a href="#unique">What's unique</a></li>
           <li><a href="#pricing">Pricing</a></li>
           <li><a href="#">Changelog</a></li>
-          <li><a href="#">API (coming soon)</a></li>
+          <li><a href="#">API (coming Q4 2026)</a></li>
         </ul>
       </div>
       <div>
@@ -855,9 +695,9 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2025 Tapelog. All rights reserved.</span>
+      <span>© 2026 Tapelog. All rights reserved.</span>
       <span>
-        <a href="#"><ion-icon name="logo-twitter" style="vertical-align:middle"></ion-icon> Twitter</a> ·
+        <a href="#"><ion-icon name="logo-x" style="vertical-align:middle"></ion-icon> X</a> ·
         <a href="#"><ion-icon name="logo-linkedin" style="vertical-align:middle"></ion-icon> LinkedIn</a> ·
         <a href="#"><ion-icon name="logo-github" style="vertical-align:middle"></ion-icon> GitHub</a>
       </span>
@@ -866,40 +706,30 @@
 </footer>
 
 <script>
-  // ── Nav scroll ──
   const nav = document.getElementById('nav');
   window.addEventListener('scroll', () => nav.classList.toggle('scrolled', window.scrollY > 40), { passive: true });
-
-  // ── Theme toggle (dark default) ──
   const html = document.documentElement;
   const btn  = document.getElementById('themeBtn');
   const icon = document.getElementById('themeIcon');
-
-  // Read saved preference, default dark
   const saved = localStorage.getItem('tapelog_theme') || 'dark';
   html.setAttribute('data-theme', saved);
   updateIcon(saved);
-
   btn.addEventListener('click', () => {
-    const current = html.getAttribute('data-theme') || 'dark';
-    const next = current === 'dark' ? 'light' : 'dark';
+    const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     html.setAttribute('data-theme', next);
     localStorage.setItem('tapelog_theme', next);
     updateIcon(next);
   });
-
-  function updateIcon(theme) {
-    icon.setAttribute('name', theme === 'dark' ? 'sunny-outline' : 'moon-outline');
-    btn.setAttribute('title', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  function updateIcon(t) {
+    icon.setAttribute('name', t === 'dark' ? 'sunny-outline' : 'moon-outline');
+    btn.setAttribute('title', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
   }
-
-  // ── Scroll reveal ──
   const reveals = document.querySelectorAll('.reveal');
   const obs = new IntersectionObserver(entries => {
     entries.forEach(e => {
       if (e.isIntersecting) {
         e.target.classList.add('visible');
-        e.target.querySelectorAll('.how-step,.feature-card,.nfc,.testi-card,.pricing-card,.faq-item')
+        e.target.querySelectorAll('.how-step,.feature-card,.nfc,.testi-card,.pricing-card')
           .forEach((c, i) => c.style.transitionDelay = `${i * 0.07}s`);
       }
     });

@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ — Tapelog</title>
+  <meta name="description" content="Common questions about Tapelog — getting started, privacy, features, pricing, and the roadmap." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400;500&family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700&display=swap" rel="stylesheet" />
+  <style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --bg:#0a0a0a;--bg2:#111111;--bg3:#181818;--card:#141414;
+    --border:#222222;--border2:#2a2a2a;
+    --green:#7EE8A2;--green-dim:rgba(126,232,162,0.10);--green-glow:rgba(126,232,162,0.20);
+    --blue:#63AAFF;--amber:#FFC34D;--pink:#FF82AA;--purple:#B482FF;--red:#FF5F5F;
+    --text1:#F0F0F0;--text2:#888888;--text3:#555555;
+    --serif:'Instrument Serif',Georgia,serif;
+    --sans:'Bricolage Grotesque',system-ui,sans-serif;
+    --mono:'DM Mono','Courier New',monospace;
+    --radius:14px;--radius-sm:8px;
+  }
+      [data-theme="light"]{
+      --bg:#F7F7F5;--bg2:#EFEFED;--bg3:#E8E8E6;--card:#FFFFFF;
+      --border:#E0E0DC;--border2:#D4D4D0;
+      --green:#1A9E5C;--green-dim:rgba(26,158,92,0.10);
+      --blue:#2563EB;--amber:#D97706;--pink:#DB2777;--purple:#7C3AED;--red:#DC2626;
+      --text1:#111111;--text2:#555555;--text3:#999999;
+      --nav-bg:rgba(247,247,245,0.92);--shadow:0 32px 80px rgba(0,0,0,0.12);--noise-opacity:0.012;
+    }
+    html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text1);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");opacity:0.025;pointer-events:none;z-index:999}
+  .container{max-width:880px;margin:0 auto;padding:0 24px}
+  .container-wide{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* Nav */
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:0.5px solid transparent;transition:background 0.3s,border-color 0.3s,backdrop-filter 0.3s}
+  nav.scrolled{background:rgba(10,10,10,0.88);border-color:var(--border);backdrop-filter:blur(14px)}
+  .nav-logo{font-family:var(--sans);font-size:20px;font-weight:700;letter-spacing:-0.5px;color:var(--text1);text-decoration:none}
+  .nav-logo span{color:var(--green)}
+  .nav-links{display:flex;align-items:center;gap:32px;list-style:none}
+  .nav-links a{font-size:13px;color:var(--text2);text-decoration:none;transition:color 0.15s}
+  .nav-links a:hover{color:var(--text1)}
+  .nav-cta{font-size:13px;font-weight:600;padding:8px 18px;border-radius:99px;background:var(--green);color:#0a0a0a;text-decoration:none;transition:opacity 0.15s}
+  .nav-cta:hover{opacity:0.88}
+
+  /* Page header */
+  .page-header{padding:160px 24px 80px;text-align:center;position:relative;overflow:hidden}
+  .page-header::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:400px;background:radial-gradient(ellipse,rgba(126,232,162,0.06) 0%,transparent 70%);pointer-events:none}
+  .page-eyebrow{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:0.12em;color:var(--green);text-transform:uppercase;border:0.5px solid rgba(126,232,162,0.3);background:rgba(126,232,162,0.06);padding:5px 12px;border-radius:99px;margin-bottom:24px}
+  .page-title{font-family:var(--serif);font-size:clamp(40px,6vw,72px);font-weight:400;line-height:1.08;letter-spacing:-0.02em;color:var(--text1);margin-bottom:20px}
+  .page-title em{font-style:italic;color:var(--green)}
+  .page-sub{font-size:18px;color:var(--text2);line-height:1.65;max-width:560px;margin:0 auto}
+
+  /* Content */
+  .content{padding:80px 24px 120px}
+  .prose{color:var(--text2);font-size:16px;line-height:1.8}
+  .prose h2{font-family:var(--serif);font-size:clamp(24px,3vw,36px);font-weight:400;color:var(--text1);letter-spacing:-0.02em;margin:56px 0 20px}
+  .prose h2:first-child{margin-top:0}
+  .prose h3{font-size:18px;font-weight:600;color:var(--text1);margin:36px 0 14px}
+  .prose p{margin-bottom:20px}
+  .prose p:last-child{margin-bottom:0}
+  .prose a{color:var(--green);text-decoration:none;border-bottom:0.5px solid rgba(126,232,162,0.4)}
+  .prose a:hover{border-color:var(--green)}
+  .prose ul,
+  .prose ol{padding-left:24px;margin-bottom:20px}
+  .prose li{margin-bottom:8px}
+  .prose strong{color:var(--text1);font-weight:600}
+  .prose blockquote{border-left:2px solid var(--green);padding:12px 20px;margin:28px 0;color:var(--text2);font-style:italic;background:var(--card);border-radius:0 var(--radius-sm) var(--radius-sm) 0}
+  .prose hr{border:none;border-top:0.5px solid var(--border);margin:48px 0}
+  .prose .updated{font-family:var(--mono);font-size:11px;color:var(--text3);letter-spacing:0.05em;margin-bottom:40px;padding:8px 14px;border:0.5px solid var(--border);border-radius:var(--radius-sm);display:inline-block}
+
+  /* Card */
+  .card{background:var(--card);border:0.5px solid var(--border);border-radius:var(--radius);padding:32px}
+
+  /* Buttons */
+  .btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#0a0a0a;font-size:14px;font-weight:700;padding:12px 24px;border-radius:99px;text-decoration:none;border:none;cursor:pointer;transition:opacity 0.15s}
+  .btn-primary:hover{opacity:0.88}
+  .btn-outline{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--text1);font-size:14px;font-weight:500;padding:12px 24px;border-radius:99px;text-decoration:none;border:0.5px solid var(--border2);cursor:pointer;transition:border-color 0.15s,background 0.15s}
+  .btn-outline:hover{border-color:var(--text3);background:rgba(255,255,255,0.04)}
+
+  /* Footer */
+  footer{border-top:0.5px solid var(--border);padding:56px 0 40px}
+  .footer-inner{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:56px}
+  .footer-brand-name{font-size:18px;font-weight:700;color:var(--text1);letter-spacing:-0.3px;margin-bottom:12px}
+  .footer-brand-name span{color:var(--green)}
+  .footer-tagline{font-size:13px;color:var(--text3);line-height:1.6;margin-bottom:20px}
+  .footer-stores{display:flex;gap:10px;flex-wrap:wrap}
+  .store-badge{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:0.5px solid var(--border);border-radius:8px;padding:7px 14px;font-size:11px;color:var(--text2);text-decoration:none;transition:border-color 0.15s}
+  .store-badge:hover{border-color:var(--text3)}
+  .footer-col-title{font-size:11px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:16px}
+  .footer-links{list-style:none;display:flex;flex-direction:column;gap:10px}
+  .footer-links a{font-size:13px;color:var(--text2);text-decoration:none;transition:color 0.15s}
+  .footer-links a:hover{color:var(--text1)}
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:32px;border-top:0.5px solid var(--border);font-size:12px;color:var(--text3);flex-wrap:wrap;gap:12px}
+  .footer-bottom a{color:var(--text3);text-decoration:none}
+  .footer-bottom a:hover{color:var(--text2)}
+
+  /* Reveal */
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity 0.6s ease,transform 0.6s ease}
+  .reveal.visible{opacity:1;transform:translateY(0)}
+
+  /* Mobile */
+  @media(max-width:768px){
+    .nav-links,.nav-cta{display:none}
+    .footer-inner{grid-template-columns:1fr 1fr}
+    .page-header{padding:120px 24px 60px}
+  }
+  @media(max-width:480px){
+    .footer-inner{grid-template-columns:1fr}
+  }
+
+  .faq-hero{padding:160px 24px 80px;text-align:center;position:relative}
+  .faq-hero::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:400px;background:radial-gradient(ellipse,rgba(126,232,162,0.05) 0%,transparent 70%);pointer-events:none}
+  .faq-category{margin-bottom:56px}
+  .faq-cat-label{font-family:var(--mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--green);margin-bottom:20px;display:flex;align-items:center;gap:10px}
+  .faq-cat-line{flex:1;height:0.5px;background:var(--border)}
+  .faq-item{border:0.5px solid var(--border);border-radius:var(--radius);margin-bottom:8px;overflow:hidden;cursor:pointer;transition:border-color 0.2s}
+  .faq-item:hover{border-color:var(--border2)}
+  .faq-item.open{border-color:var(--green)}
+  .faq-q{font-size:15px;font-weight:600;color:var(--text1);padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:16px;user-select:none}
+  .faq-q-arrow{color:var(--green);font-size:20px;flex-shrink:0;transition:transform 0.2s;line-height:1}
+  .faq-item.open .faq-q-arrow{transform:rotate(45deg)}
+  .faq-a{font-size:14px;color:var(--text2);line-height:1.75;padding:0 24px 20px;display:none}
+  .faq-item.open .faq-a{display:block}
+  .faq-a a{color:var(--green);text-decoration:none;border-bottom:0.5px solid rgba(126,232,162,0.4)}
+  .faq-a a:hover{border-color:var(--green)}
+  .faq-still{text-align:center;padding:64px 24px;background:var(--card);border-radius:var(--radius);border:0.5px solid var(--border);margin-top:64px}
+  .faq-still-title{font-family:var(--serif);font-size:28px;font-weight:400;color:var(--text1);letter-spacing:-0.02em;margin-bottom:10px}
+  .faq-still-sub{font-size:15px;color:var(--text2);margin-bottom:24px}
+  .faq-still .btn-primary{display:inline-flex}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="index.html" class="nav-logo">tape<span>log</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html#features">Features</a></li>
+    <li><a href="index.html#pricing">Pricing</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="blog.html">Blog</a></li>
+  </ul>
+  <div style="display:flex;align-items:center;gap:10px">
+    <button id="themeBtn" style="width:36px;height:36px;border-radius:50%;border:0.5px solid var(--border);background:var(--card);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text2);font-size:17px;padding:0"><ion-icon name="sunny-outline" id="themeIcon"></ion-icon></button>
+    <a href="index.html#pricing" class="nav-cta">Get started free</a>
+  </div>
+</nav>
+
+
+<div class="faq-hero">
+  <span class="page-eyebrow">FAQ</span>
+  <h1 class="page-title">Common <em>questions</em></h1>
+  <p class="page-sub">Everything you need to know about Tapelog. Can't find what you're looking for? <a href="contact.html" style="color:var(--green)">Ask us directly.</a></p>
+</div>
+
+<div class="content">
+  <div class="container" style="max-width:760px">
+
+    <!-- Getting started -->
+    <div class="faq-category reveal">
+      <div class="faq-cat-label">Getting started <div class="faq-cat-line"></div></div>
+
+      <div class="faq-item">
+        <div class="faq-q">How do I sign up? <span class="faq-q-arrow">+</span></div>
+        <div class="faq-a">Download the app and sign in with Google, Apple, or email. Cloud sync is enabled automatically — no additional setup or API keys to configure. You're ready to record in under a minute.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">What audio formats does Tapelog support? <span class="faq-q-arrow">+</span></div>
+        <div class="faq-a">Live recording works on any iOS or Android device using the built-in mic. For uploads, Tapelog accepts mp3, m4a, wav, and mp4. The processing pipeline runs server-side so quality and length don't matter — even long recordings work fine.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Does it work offline? <span class="faq-q-arrow">+</span></div>
+        <div class="faq-a">You can record without an internet connection. The audio is saved locally and will be queued for AI processing once you're back online. Existing processed recordings are accessible offline too.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Which languages are supported? <span class="faq-q-arrow">+</span></div>
+        <div class="faq-a">Transcription supports over 50 languages. The AI analysis (summaries, action items, decisions) currently works best in English, with strong support for Spanish, French, German, Portuguese, and Japanese. Real-time translation lets you view captions in a different language from the one being spoken.</div>
+      </div>
+    </div>
+
+    <!-- Privacy & security -->
+    <div class="faq-category reveal">
+      <div class="faq-cat-label">Privacy &amp; security <div class="faq-cat-line"></div></div>
+
+      <div class="faq-item">
+        <div class="faq-q">Is my data private? <span class="faq-q-arrow">+</span></div>
+        <div class="faq-a">Yes. Audio is stored in a private cloud bucket scoped to your user ID with row-level security — only you can access your recordings. API keys are stored server-side as secrets and never appear in the app or on your device. We don't sell your data and we don't train AI models on your recordings.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">How are my recordings processed? <span class="faq-q-arrow">+</span></div>
+        <div class="faq-a">Audio is uploaded to your private cloud storage, then processed server-side in a secure environment. Transcription runs against your audio file, the transcript is passed to the AI for analysis, and the results are written back to your account. At no point does audio pass through any third-party beyond the transcription and AI services — both of which process your data under their enterprise privacy terms.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Can I delete my data? <span class="faq-q-arrow">+</span></div>
+        <div class="faq-a">Yes. Individual recordings can be deleted from the app at any time. To delete your entire account and all associated data, contact us at <a href="mailto:hello@tapelog.ai">hello@tapelog.ai</a> and we'll permanently remove everything within 30 days.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Do I need to tell people they're being recorded? <span class="faq-q-arrow">+</span></div>
+        <div class="faq-a">Laws around recording consent vary by country and state. Many jurisdictions require all-party consent. You are responsible for ensuring you have the legal right to record any conversation. Tapelog is designed for personal note-taking, interviews with willing participants, and meetings where all attendees are aware of the recording.</div>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <div class="faq-category reveal">
+      <div class="faq-cat-label">Features <div class="faq-cat-line"></div></div>
+
+      <div class="faq-item">
+        <div class="faq-q">How do live captions work? <span class="faq-q-arrow">+</span></div>
+        <div class="faq-a">Live captions use the device's built-in speech recognition (iOS SFSpeechRecognizer / Android SpeechRecognizer) — no extra API call. Text appears in real time as you speak. Multiple speakers are colour-coded using turn detection. Toggle on in Settings → Accessibility. Real-time translation can be enabled alongside captions.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">How does real-time translation work? <span class="faq-q-arrow">+</span></div>
+        <div class="faq-a">Real-time translation runs on the caption stream. As words are recognised, they're translated into your chosen language and displayed in the captions panel. Currently supports translation into English, Spanish, French, German, Japanese, Portuguese, Italian, and Dutch. More languages coming. Enable it in Settings alongside live captions.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">What is voice journal mode? <span class="faq-q-arrow">+</span></div>
+        <div class="faq-a">Voice journal mode is a dedicated recording type for personal reflection. When you record in journal mode, the AI doesn't extract action items or decisions. Instead it analyses your entry for mood (scored 1–10), surfaces patterns in your thinking, identifies your core topic, asks follow-up questions to deepen your reflection, and offers an affirmation. Your mood scores are tracked on a timeline so you can see emotional patterns over weeks and months.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">What is the commitments tracker? <span class="faq-q-arrow">+</span></div>
+        <div class="faq-a">The AI automatically detects explicit promises in your recordings — "I'll send that by Friday", "let me get back to you on that." These are extracted with detected due dates, sorted by open/overdue/done, and you can snooze or mark them complete. A Friday review nudge reminds you to clear the week's open commitments.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">How does the pre-meeting brief work? <span class="faq-q-arrow">+</span></div>
+        <div class="faq-a">Type a meeting topic and optionally select attendees from your People profiles. Tapelog searches all your past recordings for relevant context, open actions, and commitments, then writes a brief covering: what's been discussed before, what's still unresolved, key questions to ask, and what to watch out for. Tap "Generate brief" at least a few minutes before you walk in.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">How does speaker identification that learns work? <span class="faq-q-arrow">+</span></div>
+        <div class="faq-a">The first time you rename a speaker in a recording (e.g. "Speaker 1" → "Sarah"), Tapelog stores a voice profile for that person. In every future recording, Tapelog compares detected speakers against stored profiles and automatically labels anyone it recognises — no manual renaming needed. The system improves with every conversation you have with the same people.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">How does conversation health scoring work? <span class="faq-q-arrow">+</span></div>
+        <div class="faq-a">Health scores run entirely on-device with no extra API call. Tapelog analyses 5 dimensions from data already extracted: speaker balance (who dominated), clarity (real decisions made), actionability (action items captured), focus (output relative to meeting duration), and energy (tone from word analysis). You get an A–F grade, specific flags like "One speaker talked 80% of the time", and one improvement tip targeting the weakest dimension.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">What is pattern memory? <span class="faq-q-arrow">+</span></div>
+        <div class="faq-a">Pattern memory scans your recording titles, summaries, action items, tags, and transcript excerpts to find topics that keep recurring across conversations. It surfaces recurring blockers (topics appearing 3+ times with words like "delay", "blocked", or "issue"), shows a timeline of when each topic first emerged, and marks topics as resolved once they haven't appeared for 14 days. Runs entirely on-device — no AI call needed.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">What export formats are available? <span class="faq-q-arrow">+</span></div>
+        <div class="faq-a">Tapelog exports to: PDF, Markdown, JSON, HTML, CSV, Notion-optimised Markdown, Obsidian (with YAML frontmatter), and plain text. All 8 formats are available on the Free plan. The export includes the title, summary, action items, decisions, key moments, tags, and full transcript.</div>
+      </div>
+    </div>
+
+    <!-- Pricing & billing -->
+    <div class="faq-category reveal">
+      <div class="faq-cat-label">Pricing &amp; billing <div class="faq-cat-line"></div></div>
+
+      <div class="faq-item">
+        <div class="faq-q">What's included in the free plan? <span class="faq-q-arrow">+</span></div>
+        <div class="faq-a">The free plan includes up to 5 recordings per month with full AI processing (summaries, action items, decisions, speaker insights, key moments), live captions, voice journal mode, and export to all 8 formats. No credit card required to sign up.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">How does the 7-day trial work? <span class="faq-q-arrow">+</span></div>
+        <div class="faq-a">When you start a Pro or Team plan, you get 7 days completely free with no credit card required upfront. At the end of 7 days you can choose to continue (and add a payment method) or let it lapse back to the Free plan — your data stays intact either way.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">What's the difference between monthly and yearly pricing? <span class="faq-q-arrow">+</span></div>
+        <div class="faq-a">Pro monthly is $15/month. Pro yearly works out to $12/month ($144 billed annually) — a saving of $36 per year. Both include the same features. You can switch between monthly and yearly at any time from your account settings.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Can I cancel any time? <span class="faq-q-arrow">+</span></div>
+        <div class="faq-a">Yes. Cancel from Settings at any time. Cancellation takes effect at the end of your current billing period — you keep Pro access until then. We don't offer partial refunds except where required by law, but if you believe you were charged in error contact us at <a href="mailto:hello@tapelog.ai">hello@tapelog.ai</a> within 30 days.</div>
+      </div>
+    </div>
+
+    <!-- Roadmap -->
+    <div class="faq-category reveal">
+      <div class="faq-cat-label">Roadmap <div class="faq-cat-line"></div></div>
+
+      <div class="faq-item">
+        <div class="faq-q">When is the Zoom / Meet bot coming? <span class="faq-q-arrow">+</span></div>
+        <div class="faq-a">We're actively building it. The bot joins your online meetings automatically, records audio server-side, and runs it through the same AI pipeline — no phone held up, no app kept open. Expected in the Pro plan in 2026. Sign up to get notified when it launches.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">Is real-time translation available now? <span class="faq-q-arrow">+</span></div>
+        <div class="faq-a">Real-time translation is in active development and will be available to Pro subscribers. The captions infrastructure (which translation builds on) is already live. We're currently expanding language support and optimising for latency. Expected rollout in 2026.</div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q">When is the Tapelog API available? <span class="faq-q-arrow">+</span></div>
+        <div class="faq-a">The developer API is targeting Q4 2026. It will expose all core features — transcription, AI analysis, speaker data, action items, commitments, health scores, and pattern memory — via a clean REST API. Join the waitlist on the homepage to get early access.</div>
+      </div>
+    </div>
+
+    <div class="faq-still reveal">
+      <div class="faq-still-title">Still have questions?</div>
+      <div class="faq-still-sub">We read every message and typically reply within a business day.</div>
+      <a href="contact.html" class="btn-primary">Get in touch →</a>
+    </div>
+
+  </div>
+</div>
+
+<script>
+document.querySelectorAll('.faq-item').forEach(item => {
+  item.querySelector('.faq-q').addEventListener('click', () => {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+</script>
+
+
+<footer>
+  <div class="container-wide">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand-name">tape<span>log</span></div>
+        <p class="footer-tagline">Your AI voice journal. Record anything.<br>Remember everything.</p>
+        <div class="footer-stores">
+          <a href="#" class="store-badge">📱 App Store</a>
+          <a href="#" class="store-badge">🤖 Google Play</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Product</div>
+        <ul class="footer-links">
+          <li><a href="index.html#features">Features</a></li>
+          <li><a href="index.html#new">What's new</a></li>
+          <li><a href="index.html#pricing">Pricing</a></li>
+          <li><a href="index.html#compare">Compare</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <ul class="footer-links">
+          <li><a href="about.html">About</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="careers.html">Careers</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Legal</div>
+        <ul class="footer-links">
+          <li><a href="privacy.html">Privacy policy</a></li>
+          <li><a href="terms.html">Terms of service</a></li>
+          <li><a href="security.html">Security</a></li>
+          <li><a href="cookies.html">Cookie policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Tapelog. All rights reserved.</span>
+      <span><a href="#">X</a> · <a href="#">LinkedIn</a> · <a href="#">GitHub</a></span>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+  const nav = document.getElementById('nav');
+  if(nav) window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>40),{passive:true});
+  document.querySelectorAll('.reveal').forEach(el=>{
+    new IntersectionObserver(entries=>{
+      entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+    },{threshold:0.1,rootMargin:'0px 0px -40px 0px'}).observe(el);
+  });
+</script>
+
+<script>
+  const h=document.documentElement,b=document.getElementById('themeBtn'),ic=document.getElementById('themeIcon');
+  const sv=localStorage.getItem('tapelog_theme')||'dark';
+  h.setAttribute('data-theme',sv);
+  if(ic)ic.setAttribute('name',sv==='dark'?'sunny-outline':'moon-outline');
+  if(b)b.addEventListener('click',()=>{const n=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',n);localStorage.setItem('tapelog_theme',n);if(ic)ic.setAttribute('name',n==='dark'?'sunny-outline':'moon-outline');});
+</script>
+</body>
+</html>

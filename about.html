@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -18,6 +18,7 @@
     --sans:'Bricolage Grotesque',system-ui,sans-serif;
     --mono:'DM Mono','Courier New',monospace;
     --radius:14px;--radius-sm:8px;
+      --nav-bg:rgba(10,10,10,0.88);--noise-opacity:0.025;
   }
   html{scroll-behavior:smooth}
   body{background:var(--bg);color:var(--text1);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
@@ -27,7 +28,7 @@
 
   /* Nav */
   nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:0.5px solid transparent;transition:background 0.3s,border-color 0.3s,backdrop-filter 0.3s}
-  nav.scrolled{background:rgba(10,10,10,0.88);border-color:var(--border);backdrop-filter:blur(14px)}
+  nav.scrolled{background:var(--nav-bg);border-color:var(--border);backdrop-filter:blur(14px)}
   .nav-logo{font-family:var(--sans);font-size:20px;font-weight:700;letter-spacing:-0.5px;color:var(--text1);text-decoration:none}
   .nav-logo span{color:var(--green)}
   .nav-links{display:flex;align-items:center;gap:32px;list-style:none}
@@ -132,6 +133,17 @@
   }
   @media(max-width:480px){.team-grid{grid-template-columns:1fr}}
 </style>
+<style>  [data-theme="light"]{
+    --bg:#F7F7F5;--bg2:#EFEFED;--bg3:#E8E8E6;--card:#FFFFFF;
+    --border:#E0E0DC;--border2:#D4D4D0;
+    --green:#1A9E5C;--green-dim:rgba(26,158,92,0.10);
+    --blue:#2563EB;--amber:#D97706;--pink:#DB2777;--purple:#7C3AED;--red:#DC2626;
+    --text1:#111111;--text2:#555555;--text3:#999999;
+    --nav-bg:rgba(247,247,245,0.92);--noise-opacity:0.012;
+  }
+  body{transition:background 0.3s,color 0.3s}</style>
+  <script type="module" src="https://cdn.jsdelivr.net/npm/ionicons@7.4.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://cdn.jsdelivr.net/npm/ionicons@7.4.0/dist/ionicons/ionicons.js"></script>
 </head>
 <body>
 
@@ -142,8 +154,14 @@
     <li><a href="index.html#pricing">Pricing</a></li>
     <li><a href="about.html">About</a></li>
     <li><a href="blog.html">Blog</a></li>
+    <li><a href="faq.html">FAQ</a></li>
   </ul>
-  <a href="index.html#pricing" class="nav-cta">Get started free</a>
+  <div class="nav-right" style="display:flex;align-items:center;gap:10px">
+    <button id="themeBtn" aria-label="Toggle light/dark mode" style="width:36px;height:36px;border-radius:50%;border:0.5px solid var(--border);background:var(--card);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.2s,border-color 0.2s;color:var(--text2);font-size:17px;padding:0">
+      <ion-icon name="sunny-outline" id="themeIcon"></ion-icon>
+    </button>
+    <a href="index.html#pricing" class="nav-cta">Get started free</a>
+  </div>
 </nav>
 
 
@@ -237,7 +255,7 @@
     <div class="footer-inner">
       <div>
         <div class="footer-brand-name">tape<span>log</span></div>
-        <p class="footer-tagline">Your AI voice journal. Record anything.<br>Remember everything. Built on Supabase.</p>
+        <p class="footer-tagline">Your AI voice journal. Record anything.<br>Remember everything.</p>
         <div class="footer-stores">
           <a href="#" class="store-badge">📱 App Store</a>
           <a href="#" class="store-badge">🤖 Google Play</a>
@@ -257,6 +275,7 @@
         <ul class="footer-links">
           <li><a href="about.html">About</a></li>
           <li><a href="blog.html">Blog</a></li>
+    <li><a href="faq.html">FAQ</a></li>
           <li><a href="careers.html">Careers</a></li>
           <li><a href="contact.html">Contact</a></li>
         </ul>
@@ -272,8 +291,8 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2025 Tapelog. All rights reserved.</span>
-      <span><a href="#">Twitter</a> · <a href="#">LinkedIn</a> · <a href="#">GitHub</a></span>
+      <span>© 2026 Tapelog. All rights reserved.</span>
+      <span><a href="#">X</a> · <a href="#">LinkedIn</a> · <a href="#">GitHub</a></span>
     </div>
   </div>
 </footer>
@@ -289,5 +308,20 @@
   });
 </script>
 
+<script>
+  // Theme toggle
+  const html2 = document.documentElement;
+  const btn2  = document.getElementById('themeBtn');
+  const icon2 = document.getElementById('themeIcon');
+  const saved2 = localStorage.getItem('tapelog_theme') || 'dark';
+  html2.setAttribute('data-theme', saved2);
+  if(icon2) icon2.setAttribute('name', saved2 === 'dark' ? 'sunny-outline' : 'moon-outline');
+  if(btn2) btn2.addEventListener('click', () => {
+    const next = html2.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    html2.setAttribute('data-theme', next);
+    localStorage.setItem('tapelog_theme', next);
+    if(icon2) icon2.setAttribute('name', next === 'dark' ? 'sunny-outline' : 'moon-outline');
+  });
+</script>
 </body>
 </html>
