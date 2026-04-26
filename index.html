@@ -240,7 +240,7 @@
       .feature-card:nth-child(2n){border-right:none}
       .new-features-grid{grid-template-columns:1fr}
       .testi-grid{grid-template-columns:1fr}
-      .pricing-grid{grid-template-columns:1fr}
+      .pricing-grid{grid-template-columns:1fr!important}
       .pricing-card.featured{transform:none}
       .footer-inner{grid-template-columns:1fr 1fr}
       .hero-float{display:none}
@@ -407,7 +407,7 @@
     <div class="reveal">
       <div class="section-label">Unique features</div>
       <h2 class="section-title">Features nobody<br>else <em>has yet</em></h2>
-      <p class="section-sub">Eight capabilities that go beyond recording — turning your conversations into active memory, accountability, and intelligence.</p>
+      <p class="section-sub">Ten capabilities that go beyond recording — turning your conversations into active memory, accountability, and intelligence.</p>
     </div>
     <div class="new-features-grid reveal">
 
@@ -513,6 +513,33 @@
         </div>
       </div>
 
+      <div class="nfc a">
+        <span class="nf-badge">Pro</span>
+        <div class="nf-icon"><ion-icon name="stats-chart-outline" style="color:var(--amber)"></ion-icon></div>
+        <div class="nf-title">Negotiation &amp; power dynamics</div>
+        <div class="nf-desc">After every call, see exactly who dominated the conversation. Talk ratio, questions asked vs statements made, interruption count per speaker, and topic control — who changed the subject and when. Every sales trainer charges $5,000/day to tell reps they talk too much. Tapelog does it automatically on every call.</div>
+        <div class="nf-example">
+          <div class="nf-example-label">POWER DYNAMICS · SALES CALL</div>
+          <span class="nf-hi">Talk ratio:</span> You <span style="color:var(--amber)">34%</span> · Client <span style="color:var(--green)">66%</span><br>
+          <span class="nf-hi">Questions:</span> You 8 · Client 2<br>
+          <span class="nf-hi">Interruptions:</span> You 3× · Client <span style="color:var(--red)">11×</span><br>
+          <span class="nf-hi">Topic control:</span> Client changed subject 7 times
+        </div>
+      </div>
+
+      <div class="nfc r">
+        <span class="nf-badge">Pro</span>
+        <div class="nf-icon"><ion-icon name="warning-outline" style="color:var(--red)"></ion-icon></div>
+        <div class="nf-title">Conflict &amp; disagreement detection</div>
+        <div class="nf-desc">Flags moments where people disagreed — even when nobody said "I disagree." Detects implicit tension: hedging, counter-proposals, repeated unacknowledged statements, passive resistance. Tracks unresolved conflicts across recordings. If the same tension resurfaces three meetings later, Tapelog flags it.</div>
+        <div class="nf-example">
+          <div class="nf-example-label">⚠ UNRESOLVED TENSION · 8:42</div>
+          <span style="color:var(--green)">● You:</span> <span class="nf-hi">"The timeline is realistic"</span><br>
+          <span style="color:var(--blue)">● Sarah:</span> <span class="nf-hi">"I think we need more buffer"</span><br>
+          <span style="color:var(--red)">Outcome:</span> No resolution reached — monitor next meeting
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
@@ -559,68 +586,109 @@
       <h2 class="section-title" style="text-align:center">Simple pricing.<br><em>No surprises.</em></h2>
       <p class="section-sub" style="margin:0 auto;text-align:center">7-day free trial on all paid plans. Cancel any time.</p>
     </div>
-    <div class="pricing-grid reveal">
+    <div class="pricing-grid reveal" style="grid-template-columns:repeat(4,1fr)">
+
+      <!-- FREE -->
       <div class="pricing-card">
         <div class="pricing-name">Free</div>
         <div class="pricing-price"><sup>$</sup>0<span class="period"> / month</span></div>
-        <div class="pricing-sub">Sign up with Google, Apple or email</div>
+        <div class="pricing-sub">Sign up in seconds. No card needed.</div>
         <div class="pricing-divider"></div>
         <ul class="pricing-features">
-          <li>Google &amp; Apple sign-in</li>
-          <li>Up to 5 recordings/month</li>
+          <li>5 recordings / month</li>
+          <li>2 hrs audio / month</li>
+          <li>20 Ask AI messages / month</li>
           <li>Full AI summaries &amp; transcripts</li>
           <li>Action items &amp; decisions</li>
+          <li>Key moments &amp; tags</li>
           <li>Speaker insights</li>
-          <li>Live captions (accessibility)</li>
+          <li>Live captions</li>
           <li>Voice journal mode</li>
+          <li>Commitments tracker</li>
+          <li>People profiles</li>
+          <li>Health scores</li>
+          <li>Pattern memory</li>
           <li>Export to all 8 formats</li>
+          <li class="dim">Multi-language &amp; translation</li>
+          <li class="dim">Negotiation dynamics</li>
+          <li class="dim">Conflict detection</li>
+          <li class="dim">Auto speaker ID</li>
           <li class="dim">Unlimited recordings</li>
-          <li class="dim">Cloud audio storage</li>
-          <li class="dim">Speaker identification</li>
         </ul>
         <a href="#" class="pricing-btn outline">Get started free</a>
       </div>
-      <div class="pricing-card featured">
-        <div class="pricing-badge">MOST POPULAR</div>
-        <div class="pricing-name">Pro</div>
-        <div class="pricing-price"><sup>$</sup>15<span class="period"> / month</span></div>
-        <div class="pricing-sub">or $12/mo billed yearly ($144/yr)</div>
+
+      <!-- STANDARD -->
+      <div class="pricing-card">
+        <div class="pricing-name">Standard</div>
+        <div class="pricing-price"><sup>$</sup>12<span class="period"> / month</span></div>
+        <div class="pricing-sub">or $9.60/mo billed yearly</div>
         <div class="pricing-divider"></div>
         <ul class="pricing-features">
           <li>Everything in Free</li>
           <li>Unlimited recordings</li>
-          <li>Unlimited cloud audio storage</li>
-          <li>Speaker identification that learns</li>
-          <li>Real-time translation</li>
-          <li>Commitments tracker</li>
-          <li>People profiles &amp; CRM</li>
+          <li>15 hrs audio / month</li>
+          <li>150 Ask AI messages / month</li>
+          <li>Cloud audio storage</li>
           <li>Pre-meeting brief</li>
-          <li>Health scores &amp; mood timeline</li>
-          <li>Pattern memory</li>
+          <li>Mood timeline</li>
+          <li>Related recordings</li>
+          <li>Export to all 8 formats</li>
+          <li class="dim">Multi-language &amp; translation</li>
+          <li class="dim">Negotiation dynamics</li>
+          <li class="dim">Conflict detection</li>
+          <li class="dim">Auto speaker identification</li>
+        </ul>
+        <a href="#" class="pricing-btn outline">Start 7-day free trial</a>
+        <p class="pricing-note">7 days free · no card required</p>
+      </div>
+
+      <!-- PRO -->
+      <div class="pricing-card featured">
+        <div class="pricing-badge">MOST POPULAR</div>
+        <div class="pricing-name">Pro</div>
+        <div class="pricing-price"><sup>$</sup>20<span class="period"> / month</span></div>
+        <div class="pricing-sub">or $16/mo billed yearly ($192/yr)</div>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li>Everything in Standard</li>
+          <li>Unlimited recordings</li>
+          <li>20 hrs audio / month</li>
+          <li>300 Ask AI messages / month</li>
+          <li>Unlimited cloud storage</li>
+          <li>Multi-language &amp; real-time translation</li>
+          <li>Auto speaker identification</li>
+          <li>Negotiation &amp; power dynamics</li>
+          <li>Conflict &amp; disagreement detection</li>
           <li>Meeting bot (Zoom &amp; Meet) <span style="font-size:10px;color:var(--green);font-family:'DM Mono',monospace">(soon)</span></li>
+          <li>Priority processing</li>
           <li>Priority support</li>
         </ul>
         <a href="#" class="pricing-btn primary">Start 7-day free trial</a>
-        <p class="pricing-note">7 days free · no credit card required</p>
+        <p class="pricing-note">7 days free · no card required</p>
       </div>
+
+      <!-- BUSINESS -->
       <div class="pricing-card">
-        <div class="pricing-name">Team</div>
-        <div class="pricing-price"><sup>$</sup>39<span class="period"> / month</span></div>
-        <div class="pricing-sub">For teams of 5–25 people</div>
+        <div class="pricing-name">Business</div>
+        <div class="pricing-price" style="font-size:32px"><sup style="font-size:16px">$</sup>25<span class="period"> / seat / mo</span></div>
+        <div class="pricing-sub">Starting price · custom contracts available</div>
         <div class="pricing-divider"></div>
         <ul class="pricing-features">
           <li>Everything in Pro</li>
-          <li>Up to 25 seats</li>
-          <li>Shared workspace &amp; folders</li>
-          <li>Shared people profiles</li>
-          <li>Team commitments view</li>
-          <li>Shared health score dashboard</li>
-          <li>Admin controls &amp; SSO</li>
-          <li>Dedicated Slack support</li>
+          <li>Minimum 5 seats</li>
+          <li>Shared team workspace</li>
+          <li>Admin dashboard &amp; controls</li>
+          <li>SSO &amp; SAML</li>
+          <li>Dedicated onboarding</li>
+          <li>SLA &amp; priority support</li>
+          <li>Custom data retention</li>
+          <li>Invoice billing available</li>
         </ul>
-        <a href="#" class="pricing-btn outline">Contact sales</a>
-        <p class="pricing-note">7-day trial included for all seats</p>
+        <a href="contact.html" class="pricing-btn outline">Contact sales</a>
+        <p class="pricing-note">Custom pricing for large teams</p>
       </div>
+
     </div>
   </div>
 </section>
